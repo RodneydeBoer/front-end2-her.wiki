@@ -85,5 +85,4 @@ _Hierboven zie je een voorbeeld van hoe je een block scope gebruikt. Variabele '
 
 ## Bronnen
 
-* Wikipedia-bijdragers. (2021, 17 juni). Closure. Wikipedia. https://nl.wikipedia.org/wiki/Closure
 * MDN Web Docs. (2021, 17 juni). MDN-webdocumenten. https://developer.mozilla.org/nl/
