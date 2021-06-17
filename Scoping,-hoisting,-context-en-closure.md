@@ -1,91 +1,43 @@
-# Scoping, hoisting, context en closure
+# Scoping
 
 
 ***
 
-## Scoping
-De scope in jouw javascript code bepaald waar en wanneer functies, variabelen en objecten bereikbaar zijn bij het runnen van jouw script. Dus de bereikbaarheid van een variabele hangt af van WAAR je hem aanmaakt.
+## Wat is het?
+Scope is de huidige context van de uitvoering. Het beheert de context waarin een variabele en toewijzing zichtbaar of bruikbaar is. Simpelere uitleg is dat scope de beschikbaarheid van een variabele bepaald. Binnen javascript heb je verschillende soorten scopes. De meest bekende zijn block/function- en global scope. 
 
-### De 2 verschillende scopes
-1.  Een variabele zit in een **globale scope** als het aangemaakt wordt en definieert wordt buiten alle functies. Deze variabele kan overal gebruikt worden vanaf iedere functie of locale scope.
+### Beschrijving scopes
+1.  Een variabele zit in een **globale scope** als het aangemaakt wordt en definieert wordt buiten alle functies en blocks om. Deze variabele kan overal gebruikt worden vanaf iedere functie of locale scope.
 
-2. Een variabele zit in een **Lokale scope** als het aangemaakt en defineert wordt binnen een functie. Deze variabelen zijn niet bereikbaar buiten de functie, dus vandaar de term lokale scope. 
-
-### Voorbeeld:
+Voorbeeld uit eigen code:
 ```
-let GlobaleScope = "Globale scope"
+let submit = document.getElementById('loginBtn';
+let email = document.getElementById('email');
+let password = document.getElementById('password');
 
-function LokaleScope() {
-	let LokaleScope = "Lokale scope";
+
+function validateForm() {
+    if (email.value && password.value) {
+        fieldvalidate = true;
+    } else {
+        submit.disabled = true
+        submit.classList.add('false');
+    }
 }
-		
-console.log(GlobaleScope);
-console.log(LokaleScope);
 ```
-_Als je bovenstaande variabelen zou gaan gebruiken in de console.log
-Dan krijg je bij de Lokale variabele een error dat deze niet bestaat, omdat hij alleen binnen de functie gebruikt kan worden_
-
-
-***
-## Hoisting
-Functies en variabelen zijn Hoisted (getakeld) in Javascript. Hoisting binnen Javascript is dat declaraties naar het begin van een scope verplaatst worden (globaal of lokaal)
-Dit komt neer op dat je je variabele kunt aanmaken, nadat deze al in gebruik genomen is.
-
-### Voorbeeld
-```
-voorbeeld = 2
-let voorbeeld;
-
-// wordt door Javascript begrepen als:
-
-let voorbeeld;
-voorbeeld = 2;
-
-```
+_Hier zie je een voorbeeld van hoe global scope werkt. De bovenstaande 3 variabelen worden globaal aangemaakt en zijn dus binnen een functie op te roepen. Als je bijvoorbeeld die variabele nergens anders nodig zou hebben, zou het veiliger zijn om deze als function/block scope te gebruiken, zodat hij alleen gebruikt kan worden binnen die specifieke functie waarin het nodig is._
 
 
 
-***
-## Context
-Context heeft te maken met het gebruiken van objecten in Javascript. Je kunt bijvoorbeeld 'this' in een functie gebruiken door context. 'this' verwijst naar de overkoepelende functie waarin het gebruikt wordt. Als je 'this' buiten een functie gebruikt, wordt het window object hiervoor gebruikt.
-
-### Voorbeeld
-```
-let voorbeeld = {
-  leeftijd: 42,
-  func: function() {
-    return this.leeftijd;
-  },
-};
-
-console.log(voorbeeld.func());
-// Verwachte resultaat: 42
-```
-
+2. Een variabele zit in een **Lokale scope** als het aangemaakt en defineert wordt binnen een functie of block (if else bijvoorbeeld). Deze variabelen zijn niet bereikbaar buiten het , dus vandaar de term lokale scope. 
 
 
 ***
 
 
+***
 
-## Closure
-Closure in Javascript betekend dat als je 2 functies genest in elkaar hebt, de scope van de binnenste functie toegang heeft tot the scope van de buitenste functie
 
-### Voorbeeld
-```
-let maakClosure = function(a) {
-  return function (b) {
-      return a + b;
-  };
-};
-
-let closure1 = maakClosure(3);
-let closure2 = maakClosure(8);
-
-let x = closure1(4);  // x is nu 7
-let y = closure2(4);  // y is nu 12
-```
-_Hierboven zie je dat (b) toegang heeft tot (a) terwijl ze niet in dezelfde lokale scope zitten._
 
 
 
