@@ -39,8 +39,16 @@ Aan de andere kant bestaan ongedeclareerde variabelen niet, totdat ze gebruikt w
 Zie voorbeeld hierboven.
 
 
+### Hoe zit het met de verschillende variabelen: var, let & const?
+Var en Let kunnen worden geinitaliseerd zonder een waarde, waarbij const een reference error geeft als je deze wilt declareren zonder gelijk een waarde toe te voegen. Dus als je const a = 'mijn naam' doet werkt het wel maar als je const a; doet en later pas de waarde geeft, werkt het niet.  
 
+**Zit er verschil in qua hoisting?**
 
+Jaa, zeker! Als je een variabele var maakt op globaal niveau (zie scope wiki) geeft het een property bij het globale object. In de situatie van de browsder zou dat het window object zijn. Als je dus var mijnNaam = 'rodney' maakt zou je ook kunnen verwijzen naar window.mijnNaam of this.mijnNaam (zie context voor uitleg hierover).
+
+Terwijl als je let mijnNaam = 'rodney' maakt, het niet toegankelijk is binnen het globale object, dus window. Daarom kun je niet window.mijnNaam gebruiken als verwijzing naar 'rodney'
+
+Hier moet je dus goed op letten als je gaat werken met globale objecten en hoisting.
 ***
 
 ### Bronnen
